@@ -14,6 +14,12 @@ without a backend.
 2. Let Gradle sync (JDK 17+; Studio's bundled JBR works).
 3. Pick an emulator/device (API 26+) and press **Run ▶** on the `app` configuration.
 
+**Visual Studio Code**
+
+Open the `android/` folder, install the *Kotlin* and *Gradle for Java* extensions, set `ANDROID_HOME`
+to your SDK, then use the commands below from the integrated terminal. (Visual Studio 2022 has no
+Kotlin/Compose support; use Android Studio or VS Code.)
+
 **Command line**
 
 ```bash

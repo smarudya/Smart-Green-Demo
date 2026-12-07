@@ -1,7 +1,9 @@
 package com.smartgreen.app.navigation
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -11,10 +13,14 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -53,6 +59,15 @@ fun SmartGreenApp(container: AppContainer) {
     val cart by container.cartRepository.cart.collectAsStateWithLifecycle()
     val profile by container.userRepository.profile.collectAsStateWithLifecycle()
 
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        val darkHeader = currentRoute in darkHeaderRoutes
+        SideEffect {
+            val window = (view.context as Activity).window
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkHeader
+        }
+    }
+
     val showBottomBar = TopLevelDestination.entries.any { it.route == currentRoute } && currentRoute != Routes.ACCOUNT
     val showCartBar = currentRoute in cartBarRoutes
     fun notify(message: String) = scope.launch {
@@ -64,7 +79,7 @@ fun SmartGreenApp(container: AppContainer) {
         contentWindowInsets = WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            Column {
+            Column(if (showBottomBar) Modifier else Modifier.navigationBarsPadding()) {
                 if (showCartBar) {
                     FloatingCartBar(
                         itemCount = cart.itemCount,

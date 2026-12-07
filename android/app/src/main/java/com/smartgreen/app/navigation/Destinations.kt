@@ -28,3 +28,6 @@ enum class TopLevelDestination(val route: String, val label: String, val icon: I
 
 /** Routes that show the floating "View Cart" bar. */
 internal val cartBarRoutes = setOf(Routes.HOME, Routes.MART, Routes.REORDER, Routes.KITCHEN)
+
+/** Routes whose header is dark, so status-bar icons must be light. */
+internal val darkHeaderRoutes = setOf(Routes.HOME, Routes.ACCOUNT, Routes.KITCHEN)

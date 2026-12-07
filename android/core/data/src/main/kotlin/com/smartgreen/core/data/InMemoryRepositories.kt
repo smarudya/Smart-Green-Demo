@@ -62,11 +62,12 @@ class InMemoryCartRepository : CartRepository {
 class InMemoryOrderRepository : OrderRepository {
     private val state = MutableStateFlow(SeedData.pastOrders)
     override val orders: StateFlow<List<Order>> = state.asStateFlow()
+    private var nextOrderNumber = 200_001
 
     override fun place(cart: Cart): Order {
         val source = if (cart.lines.all { it.source == CartSource.Mart }) CartSource.Mart else CartSource.Food
         val order = Order(
-            id = "SG${100_000 + state.value.size}",
+            id = "SG${nextOrderNumber++}",
             source = source,
             storeName = if (source == CartSource.Mart) "Smart Green Farm Mart" else "Smart Green Kitchens",
             storeArea = "Deccan Gymkhana",

@@ -36,4 +36,13 @@ class InMemoryCartRepositoryTest {
         assertEquals(order, orders.orders.value.first())
         assertEquals(CartSource.Mart, order.source)
     }
+
+    @Test
+    fun orderIdsAreUnique() {
+        val cart = InMemoryCartRepository().apply { add(line) }.cart.value
+        val orders = InMemoryOrderRepository()
+        repeat(3) { orders.place(cart) }
+        val ids = orders.orders.value.map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
+    }
 }

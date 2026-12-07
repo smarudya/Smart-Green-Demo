@@ -57,6 +57,7 @@ fun CartRoute(viewModel: CartViewModel, onBack: () -> Unit, onOrderPlaced: () ->
     state.placedOrder?.let { order ->
         AlertDialog(
             onDismissRequest = {},
+            containerColor = Color.White,
             icon = { Icon(Icons.Filled.CheckCircle, null, tint = SgColors.Leaf, modifier = Modifier.size(48.dp)) },
             title = { Text("Order placed!") },
             text = { Text("Order ${order.id} · ${rupee(order.total)}\nArriving in about 20 minutes.") },

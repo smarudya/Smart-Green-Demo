@@ -62,7 +62,11 @@ internal object SeedData {
         Dish("d6", "k3", "Tiffin Tales", "Paneer Tiffin", "Paneer sabzi, 3 roti, salad.", 179, 220, 4.2, "88",
             unsplash("photo-1546069901-ba9599a7e63c")),
         Dish("d7", "k4", "Sprout & Co.", "Protein Chaat", "Chana, sprouts, pomegranate.", 79, 120, 4.7, "540",
-            unsplash("photo-1615485290382-441e4d049cb5")),
+            unsplash("photo-1512621776951-a57141f2eefd")),
+        Dish("d9", "k4", "Sprout & Co.", "Moong Sprout Salad", "Moong, cucumber, lemon.", 99, 140, 4.5, "212",
+            unsplash("photo-1540420773420-3366772f4999")),
+        Dish("d10", "k3", "Tiffin Tales", "Egg Curry Tiffin", "Egg curry, rice, salad.", 159, 199, 4.1, "64",
+            unsplash("photo-1585937421612-70a008356fbe"), isVeg = false),
         Dish("d8", "k1", "Aai's Kitchen", "Kids Veg Tiffin", "Mini paratha, veg, fruit.", 89, 130, 4.8, "75",
             unsplash("photo-1567306226416-28f0efdc88ce")),
     )
@@ -77,12 +81,12 @@ internal object SeedData {
     )
 
     val products = listOf(
-        Product("m1", "Green Peas", "Vatana", "250 g", 29, 41, "₹11.6/100 g", "20 MINS",
-            unsplash("photo-1567375698348-5d9d1edb2e83"), tag = "TRENDING"),
+        Product("m1", "Cucumber", "Kakdi", "500 g", 29, 41, "₹5.8/100 g", "20 MINS",
+            unsplash("photo-1587411768638-ec71f8e33b78"), tag = "TRENDING"),
         Product("m2", "Indian Tomato", "Tamata", "500 g", 17, 25, "₹3.4/100 g", "20 MINS",
             unsplash("photo-1592924357228-91a4daadcfea")),
         Product("m3", "Onion", "Kanda", "1 kg", 67, 90, "₹6.7/100 g", "20 MINS",
-            unsplash("photo-1518977956812-cd3dbadaafcd")),
+            unsplash("photo-1618512496248-a07fe83aa8cb")),
         Product("m4", "Potato", "Batata", "1 kg", 33, 48, "₹3.3/100 g", "20 MINS",
             unsplash("photo-1518977676601-b53f82aba655")),
         Product("m5", "Carrot", "Gajar", "500 g", 26, 35, "₹5.2/100 g", "20 MINS",
